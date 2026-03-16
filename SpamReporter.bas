@@ -2,7 +2,10 @@ Attribute VB_Name = "SpamReporter"
 ' ============================================================
 ' SpamReporter.bas - Outlook VBA Spam Abuse Reporter
 '
-' INSTALL:
+' INSTALL (automatic):
+'   Double-click Install-SpamReporter.cmd
+'
+' INSTALL (manual):
 '   1. In Outlook: Alt+F11 to open VBA editor
 '   2. File > Import File > select this file
 '   3. Close editor
@@ -15,7 +18,12 @@ Attribute VB_Name = "SpamReporter"
 ' ============================================================
 Option Explicit
 
-' ── Entry point ─────────────────────────────────────────────
+' ── Entry points ────────────────────────────────────────────
+' Ribbon/QAT callback (onAction requires this exact signature)
+Public Sub ReportSpamBtn(control As Object)
+    ReportSpam
+End Sub
+
 Public Sub ReportSpam()
     Dim sel As Outlook.Selection
     Set sel = Application.ActiveExplorer.Selection
